@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: dc
+theme: clean-gopherish-accent-light
 paginate: true
 size: 16:9
 title: プレゼンテーションのタイトル
