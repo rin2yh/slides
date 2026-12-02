@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: dc
+theme: clean-gopherish-accent-light
 paginate: true
 size: 16:9
 title: プレゼンテーションのタイトル
@@ -126,6 +126,8 @@ coverage: 80.0% of statements
 Rinrin — [@rin2yh](https://x.com/rin2yh)
 
 ---
+
+<!-- _class: dense -->
 
 ## 参考文献
 
