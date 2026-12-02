@@ -177,7 +177,7 @@ section.section::after,
 section.section > footer { display: none; }
 
 /* -- Cover slide (<!-- _class: cover -->) -- */
-section.cover h1 { font-size: 2.67em; line-height: 1.2; margin: 0 0 0.43em; }
+section.cover h1 { font-size: 2.17em; line-height: 1.2; margin: 0 0 0.43em; }
 section.cover p { font-size: 0.95em; color: var(--clean-muted); margin: 0 0 0.3em; }
 
 /* -- Section divider (<!-- _class: section -->) -- */
