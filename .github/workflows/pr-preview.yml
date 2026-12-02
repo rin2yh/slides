@@ -33,7 +33,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          mapfile -t decks < <(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- 'slides/*.md')
+          mapfile -t decks < <(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- ':(glob)slides/*.md')
 
           if (( ${#decks[@]} == 0 )); then
             echo "No slide deck Markdown changed; skipping preview."
