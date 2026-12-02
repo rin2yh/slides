@@ -21,7 +21,7 @@ date: 2026-07-29
 ```
 
 - `theme` は `slides/themes/` にあるテーマの登録名（`/* @theme xxx */`）を書く。読み込みは `.marprc.yml` の `themeSet` でやっているのでパスは書かない
-  - `clean-gopherish-accent-light` — 既定。dc を元に文字を大きく・コントラストを強くしたもの。dc には依存しない
+  - `clean-gopherish-accent-light` — 既定
   - `dc` — 旧既定。既存デッキ（pumlv-go / tinygo-gopls-lazy）が使っている
   - `3shake` — 上流の `3shake-2026-presentation.css`（無改変）に、dc と同じクラス（cover / section / profile）の見た目を `3shake.css` で足したもの。`theme:` を書き換えるだけで切り替えられる
 - `size: 16:9` は Marp の canvas 指定。実サイズ 1920×1080 はテーマ側で持つ

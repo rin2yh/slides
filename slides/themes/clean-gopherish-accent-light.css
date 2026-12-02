@@ -2,8 +2,8 @@
 
 /* 白地に Go の青を思わせるアクセントを置いた、すっきりしたライトテーマ。
    dc を元に文字を大きく・コントラストを強くしたもので、dc には依存しない。
-   本文以外の文字サイズと余白は section の font-size を基準にした em で書く。
-   本文サイズを変えるだけで全体が同じ比率で拡縮する。 */
+   文字サイズと文字まわりの余白は section の font-size を基準にした em で書く。
+   スライドの余白・カラム幅などレイアウトの寸法は px で固定する。 */
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
 
@@ -53,12 +53,8 @@ section a:hover { color: var(--clean-accent-hover); }
 ::selection { background: var(--clean-accent); color: #fff; }
 
 /* Headings */
-section :is(h1, h2, h3, h4) {
-  color: var(--clean-text);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-section h1 { font-size: 2.1em; font-weight: 900; line-height: 1.26; margin: 0 0 0.27em; }
+section :is(h1, h2, h3, h4) { letter-spacing: -0.01em; }
+section h1 { font-size: 2.17em; font-weight: 900; line-height: 1.2; margin: 0 0 0.27em; }
 section h2 { font-size: 1.17em; line-height: 1.35; margin: 0 0 0.55em; }
 section h3 { font-size: 1.05em; line-height: 1.35; margin: 0.55em 0 0.3em; }
 section h3:first-of-type { margin-top: 0; }
@@ -66,7 +62,6 @@ section h4 { font-size: 1em; line-height: 1.4; margin: 0.5em 0 0.3em; color: var
 
 /* Prose */
 section p { color: var(--clean-text-2); margin: 0 0 0.57em; }
-section strong { color: inherit; font-weight: 700; }
 
 /* Lists */
 section ul,
@@ -98,13 +93,11 @@ section pre {
   padding: 0.75em 1.2em;
   font-family: var(--clean-font-mono);
   font-size: 0.86em;
-  line-height: 1.5;
   color: var(--clean-text-2);
   overflow: auto;
-  white-space: pre;
   margin: 0 0 0.6em;
 }
-section pre code { font-family: inherit; background: transparent; }
+section pre code { font-family: inherit; }
 
 /* highlight.js token colors (subset used by go/shell/js). Kept muted to fit the palette. */
 .hljs-keyword,
@@ -128,24 +121,23 @@ section blockquote {
   font-size: 0.9em;
   color: var(--clean-text-2);
 }
-section blockquote p { font-size: inherit; color: inherit; margin: 0; }
+section blockquote p { margin: 0; }
 
 /* Small text (captions, image credits) */
 section small {
   font-size: 0.75em;
   color: var(--clean-muted);
-  line-height: 1.5;
   display: block;
   margin: 0 0 0.6em;
 }
 
 /* Tables */
-section table { border-collapse: collapse; font-size: 1em; margin: 0 0 0.57em; }
+section table { border-collapse: collapse; margin: 0 0 0.57em; }
 section thead tr { border-bottom: 2px solid var(--clean-border); }
 section th,
 section td { padding: 0.4em 0.8em; text-align: left; }
 section th { font-weight: 700; white-space: nowrap; }
-section td { color: var(--clean-text-2); line-height: 1.5; border-bottom: 1px solid var(--clean-border-2); }
+section td { color: var(--clean-text-2); border-bottom: 1px solid var(--clean-border-2); }
 
 /* Images centered */
 section img { display: block; margin: 0 auto; max-width: 100%; }
@@ -158,7 +150,6 @@ section > footer {
   color: var(--clean-muted-3);
   font-family: var(--clean-font-mono);
   font-size: 28px;
-  font-weight: 400;
   padding: 0;
   bottom: 36px;
 }
@@ -177,7 +168,7 @@ section.section::after,
 section.section > footer { display: none; }
 
 /* -- Cover slide (<!-- _class: cover -->) -- */
-section.cover h1 { font-size: 2.17em; line-height: 1.2; margin: 0 0 0.43em; }
+section.cover h1 { margin: 0 0 0.43em; }
 section.cover p { font-size: 0.95em; color: var(--clean-muted); margin: 0 0 0.3em; }
 
 /* -- Section divider (<!-- _class: section -->) -- */
@@ -199,7 +190,6 @@ section.section p {
 section.profile {
   display: grid;
   grid-template-columns: 400px 1fr;
-  grid-template-rows: auto auto;
   column-gap: 80px;
   align-content: start;
   align-items: start;
