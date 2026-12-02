@@ -127,8 +127,6 @@ Rinrin — [@rin2yh](https://x.com/rin2yh)
 
 ---
 
-<!-- _class: dense -->
-
 ## 参考文献
 
 - 著者「タイトル」媒体, 年

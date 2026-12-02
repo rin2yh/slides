@@ -3,7 +3,7 @@
 /* 白地に Go の青を思わせるアクセントを置いた、すっきりしたライトテーマ。
    dc を元に文字を大きく・コントラストを強くしたもので、dc には依存しない。
    本文以外の文字サイズと余白は section の font-size を基準にした em で書く。
-   本文サイズを変えるだけで全体が同じ比率で拡縮する（dense クラスもそれを使う）。 */
+   本文サイズを変えるだけで全体が同じ比率で拡縮する。 */
 
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
 
@@ -41,7 +41,7 @@ section {
   color: var(--clean-text);
   font-family: var(--clean-font-sans);
   padding: 80px var(--pad-x) 88px;
-  font-size: 42px;
+  font-size: 48px;
   line-height: 1.5;
   display: flex;
   flex-direction: column;
@@ -132,7 +132,7 @@ section blockquote p { font-size: inherit; color: inherit; margin: 0; }
 
 /* Small text (captions, image credits) */
 section small {
-  font-size: 0.72em;
+  font-size: 0.75em;
   color: var(--clean-muted);
   line-height: 1.5;
   display: block;
@@ -140,7 +140,7 @@ section small {
 }
 
 /* Tables */
-section table { border-collapse: collapse; font-size: 0.95em; margin: 0 0 0.57em; }
+section table { border-collapse: collapse; font-size: 1em; margin: 0 0 0.57em; }
 section thead tr { border-bottom: 2px solid var(--clean-border); }
 section th,
 section td { padding: 0.4em 0.8em; text-align: left; }
@@ -151,7 +151,7 @@ section td { color: var(--clean-text-2); line-height: 1.5; border-bottom: 1px so
 section img { display: block; margin: 0 auto; max-width: 100%; }
 
 /* Pagination + footer (hashtag) — mirrored to bottom corners.
-   本文の拡縮（dense）に連動させないので px で固定する。
+   本文サイズに連動させないので px で固定する。
    `padding: 0` overrides Marp's `padding: inherit` on ::after. */
 section::after,
 section > footer {
@@ -272,8 +272,3 @@ section.logo > p:has(img) {
   align-self: center;
   margin: 0;
 }
-
-/* -- Dense slide (<!-- _class: dense -->) --
-   参考文献や一覧など、量が多くて既定サイズでは収まらないスライド用。
-   本文を dc と同程度まで下げる（見出し・表・コードも同じ比率で縮む）。 */
-section.dense { font-size: 34px; }
