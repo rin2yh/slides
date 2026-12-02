@@ -41,8 +41,8 @@ section {
   color: var(--clean-text);
   font-family: var(--clean-font-sans);
   padding: 80px var(--pad-x) 88px;
-  font-size: 48px;
-  line-height: 1.5;
+  font-size: 40px;
+  line-height: 1.6;
   display: flex;
   flex-direction: column;
 }
@@ -59,14 +59,33 @@ section :is(h1, h2, h3, h4) {
   letter-spacing: -0.01em;
 }
 section h1 { font-size: 2.1em; font-weight: 900; line-height: 1.26; margin: 0 0 0.27em; }
-section h2 { font-size: 1.72em; line-height: 1.3; margin: 0 0 0.45em; }
-section h3 { font-size: 1.3em; line-height: 1.35; margin: 0.55em 0 0.3em; }
+/* 見出しは本文と同じ大きさの太字に抑え、下に短い線を引いてラベルとして置く。
+   一番大きく見せるのは見出しではなく「伝えたい一文」（Prose の punchline）。 */
+section h2 { font-size: 1em; line-height: 1.4; margin: 0 0 1.2em; }
+section h2::after {
+  content: '';
+  display: block;
+  width: 3.6em;
+  height: 6px;
+  margin-top: 0.4em;
+  background: var(--clean-border-2);
+}
+section h3 { font-size: 1em; line-height: 1.4; margin: 0.6em 0 0.3em; }
 section h3:first-of-type { margin-top: 0; }
-section h4 { font-size: 1.1em; line-height: 1.4; margin: 0.5em 0 0.3em; color: var(--clean-text-2); }
+section h4 { font-size: 1em; line-height: 1.4; margin: 0.5em 0 0.3em; color: var(--clean-text-2); }
 
 /* Prose */
 section p { color: var(--clean-text-2); margin: 0 0 0.57em; }
 section strong { color: inherit; font-weight: 700; }
+/* 最後の段落が太字だけなら「伝えたい一文」として大きく中央に置く。
+   CSS では地の文の有無を判定できないので、最後の段落に太字を混ぜるとそれも対象になる */
+section > p:last-of-type:has(> strong:only-child) {
+  font-size: 1.3em;
+  color: var(--clean-text);
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: auto;
+}
 
 /* Lists */
 section ul,
@@ -177,11 +196,19 @@ section.section::after,
 section.section > footer { display: none; }
 
 /* -- Cover slide (<!-- _class: cover -->) -- */
-section.cover h1 { font-size: 2.67em; line-height: 1.2; margin: 0 0 0.43em; }
+section.cover h1 { font-size: 1.9em; line-height: 1.3; margin: 0 0 1em; }
+section.cover h1::after {
+  content: '';
+  display: block;
+  width: 2em;
+  height: 8px;
+  margin-top: 0.4em;
+  background: var(--clean-accent);
+}
 section.cover p { font-size: 0.95em; color: var(--clean-muted); margin: 0 0 0.3em; }
 
 /* -- Section divider (<!-- _class: section -->) -- */
-section.section h1 { font-size: 3.43em; line-height: 1.15; margin: 0; }
+section.section h1 { font-size: 2.4em; line-height: 1.2; margin: 0; }
 section.section p {
   font-family: var(--clean-font-mono);
   color: var(--clean-accent);
