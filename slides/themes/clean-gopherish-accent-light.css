@@ -1,0 +1,279 @@
+/* @theme clean-gopherish-accent-light */
+
+/* 白地に Go の青を思わせるアクセントを置いた、すっきりしたライトテーマ。
+   dc を元に文字を大きく・コントラストを強くしたもので、dc には依存しない。
+   本文以外の文字サイズと余白は section の font-size を基準にした em で書く。
+   本文サイズを変えるだけで全体が同じ比率で拡縮する（dense クラスもそれを使う）。 */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@font-face {
+  font-family: 'Latin Override';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 108%;
+}
+
+:root {
+  --clean-bg: #fbfaf7;
+  --clean-text: #1b1f23;
+  /* dc より一段ずつ濃くして、会場の後ろからでも読めるようにする */
+  --clean-text-2: #2b3035;
+  --clean-muted: #5f666d;
+  --clean-muted-3: #7d838a;
+  --clean-accent: #0a7c98;
+  --clean-accent-hover: #0a6076;
+  --clean-panel: #f0eee7;
+  --clean-border: #c4ccd0;
+  --clean-border-2: #d9d4c8;
+  --clean-font-sans: 'Latin Override', 'Noto Sans JP', sans-serif;
+  --clean-font-mono: 'JetBrains Mono', monospace;
+}
+
+section {
+  --pad-x: 120px;
+  width: 1920px;
+  height: 1080px;
+  background: var(--clean-bg);
+  color: var(--clean-text);
+  font-family: var(--clean-font-sans);
+  padding: 80px var(--pad-x) 88px;
+  font-size: 42px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+section a { color: var(--clean-accent); text-decoration: none; }
+section a:hover { color: var(--clean-accent-hover); }
+
+::selection { background: var(--clean-accent); color: #fff; }
+
+/* Headings */
+section :is(h1, h2, h3, h4) {
+  color: var(--clean-text);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+section h1 { font-size: 2.1em; font-weight: 900; line-height: 1.26; margin: 0 0 0.27em; }
+section h2 { font-size: 1.72em; line-height: 1.3; margin: 0 0 0.45em; }
+section h3 { font-size: 1.3em; line-height: 1.35; margin: 0.55em 0 0.3em; }
+section h3:first-of-type { margin-top: 0; }
+section h4 { font-size: 1.1em; line-height: 1.4; margin: 0.5em 0 0.3em; color: var(--clean-text-2); }
+
+/* Prose */
+section p { color: var(--clean-text-2); margin: 0 0 0.57em; }
+section strong { color: inherit; font-weight: 700; }
+
+/* Lists */
+section ul,
+section ol { color: var(--clean-text-2); padding-left: 1.5em; margin: 0 0 0.57em; }
+section ul li { margin-bottom: 0.3em; }
+section ol { font-size: 1.2em; line-height: 1.4; }
+section ol > li { margin-bottom: 0.5em; padding-left: 0.2em; }
+section ol > li::marker {
+  color: var(--clean-accent);
+  font-family: var(--clean-font-mono);
+  font-weight: 700;
+}
+
+/* Inline code: 色だけだと本文と見分けにくいので地色を敷く */
+section :not(pre) > code {
+  font-family: var(--clean-font-mono);
+  font-size: 0.9em;
+  color: var(--clean-text);
+  background: var(--clean-panel);
+  border-radius: 6px;
+  padding: 0.05em 0.3em;
+}
+section strong code { color: inherit; }
+
+/* Code blocks */
+section pre {
+  background: var(--clean-panel);
+  border-radius: 8px;
+  padding: 0.75em 1.2em;
+  font-family: var(--clean-font-mono);
+  font-size: 0.86em;
+  line-height: 1.5;
+  color: var(--clean-text-2);
+  overflow: auto;
+  white-space: pre;
+  margin: 0 0 0.6em;
+}
+section pre code { font-family: inherit; background: transparent; }
+
+/* highlight.js token colors (subset used by go/shell/js). Kept muted to fit the palette. */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal { color: #b0396a; }
+.hljs-string,
+.hljs-attr { color: #4a6b4a; }
+.hljs-number,
+.hljs-built_in,
+.hljs-type { color: var(--clean-accent-hover); }
+.hljs-title { color: #6b3fa0; }
+.hljs-comment,
+.hljs-meta { color: var(--clean-muted); font-style: italic; }
+.hljs-params { color: var(--clean-text-2); }
+
+/* Blockquote: 和文のイタリック・セリフは崩れて読みにくいのでゴシックの立体にする */
+section blockquote {
+  border-left: 6px solid var(--clean-accent);
+  padding-left: 0.85em;
+  margin: 0 0 0.4em;
+  font-size: 0.9em;
+  color: var(--clean-text-2);
+}
+section blockquote p { font-size: inherit; color: inherit; margin: 0; }
+
+/* Small text (captions, image credits) */
+section small {
+  font-size: 0.72em;
+  color: var(--clean-muted);
+  line-height: 1.5;
+  display: block;
+  margin: 0 0 0.6em;
+}
+
+/* Tables */
+section table { border-collapse: collapse; font-size: 0.95em; margin: 0 0 0.57em; }
+section thead tr { border-bottom: 2px solid var(--clean-border); }
+section th,
+section td { padding: 0.4em 0.8em; text-align: left; }
+section th { font-weight: 700; white-space: nowrap; }
+section td { color: var(--clean-text-2); line-height: 1.5; border-bottom: 1px solid var(--clean-border-2); }
+
+/* Images centered */
+section img { display: block; margin: 0 auto; max-width: 100%; }
+
+/* Pagination + footer (hashtag) — mirrored to bottom corners.
+   本文の拡縮（dense）に連動させないので px で固定する。
+   `padding: 0` overrides Marp's `padding: inherit` on ::after. */
+section::after,
+section > footer {
+  color: var(--clean-muted-3);
+  font-family: var(--clean-font-mono);
+  font-size: 28px;
+  font-weight: 400;
+  padding: 0;
+  bottom: 36px;
+}
+section::after { right: var(--pad-x); }
+section > footer { left: var(--pad-x); position: absolute; }
+
+/* -- Cover + Section divider — both center content and hide chrome -- */
+section.cover,
+section.section {
+  justify-content: center;
+  align-items: flex-start;
+}
+section.cover::after,
+section.cover > footer,
+section.section::after,
+section.section > footer { display: none; }
+
+/* -- Cover slide (<!-- _class: cover -->) -- */
+section.cover h1 { font-size: 2.67em; line-height: 1.2; margin: 0 0 0.43em; }
+section.cover p { font-size: 0.95em; color: var(--clean-muted); margin: 0 0 0.3em; }
+
+/* -- Section divider (<!-- _class: section -->) -- */
+section.section h1 { font-size: 3.43em; line-height: 1.15; margin: 0; }
+section.section p {
+  font-family: var(--clean-font-mono);
+  color: var(--clean-accent);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.75em;
+}
+
+/* -- Profile slide (<!-- _class: profile -->) --
+   Image left, facts table right. h2 spans the top full width.
+   Markdown structure:
+     ## 自己紹介
+     ![](./public/shared/icon.jpg)   ← 幅は指定しない（カラム幅いっぱいに表示する）
+     | key | value |
+*/
+section.profile {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 80px;
+  align-content: start;
+  align-items: start;
+}
+section.profile > h2 { grid-column: 1 / -1; }
+section.profile > p { margin: 0; align-self: center; }
+section.profile img { width: 100%; border-radius: 50%; }
+section.profile > table { margin: 0; }
+section.profile th,
+section.profile td { padding: 0.55em 0.8em; }
+/* キー列（「ひとこと」など）を折り返さない */
+section.profile td:first-child { white-space: nowrap; }
+
+/* -- Compare slide (<!-- _class: compare -->) --
+   図を2枚横に並べる。画像を含む段落が1カラム分（図＋その図のキャプション）、
+   画像を含まない段落は全幅に置く（結論の1行）。
+   図の行は見出しと結論を置いた残りの高さを埋める（固定値にしないので、
+   見出しが2行になっても結論がはみ出さない）。キャプションは1行分を確保する。
+   Markdown structure:
+     ## 見出し
+     ![](./public/a.svg)
+     **A** — 説明
+     (空行)
+     ![](./public/b.svg)
+     **B** — 説明
+     (空行)
+     結論の1行
+*/
+section.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: 60px;
+}
+section.compare > h2 { grid-column: 1 / -1; }
+section.compare > p { margin: 0; text-align: center; }
+section.compare > p:has(img) { min-height: 0; }
+/* 画像の直後の改行が空行になり、確保した1行からキャプションが押し出されるので消す */
+section.compare > p:has(img) br { display: none; }
+section.compare > p:not(:has(img)) {
+  grid-column: 1 / -1;
+  margin-top: 0.5em;
+  text-align: left;
+}
+section.compare img {
+  width: 100%;
+  height: calc(100% - 1.8em);
+  object-fit: contain;
+  margin-bottom: 0.3em;
+}
+
+/* -- Logo slide (<!-- _class: logo -->) --
+   本文は必要な幅だけ取り、ロゴは「残った余白」の中央に置く。
+   Markdown structure:
+     ## PlantUMLとは
+     ![w:220](./public/plantuml-logo.png)
+     - 本文
+*/
+section.logo {
+  display: grid;
+  grid-template-columns: fit-content(1150px) 1fr;
+  column-gap: 40px;
+  align-content: start;
+}
+section.logo > :is(h3, p, ul, ol, table, pre, blockquote) { grid-column: 1; }
+section.logo > h2 { grid-column: 1 / -1; }
+section.logo > p:has(img) {
+  grid-column: 2;
+  grid-row: 2 / span 99;
+  align-self: center;
+  margin: 0;
+}
+
+/* -- Dense slide (<!-- _class: dense -->) --
+   参考文献や一覧など、量が多くて既定サイズでは収まらないスライド用。
+   本文を dc と同程度まで下げる（見出し・表・コードも同じ比率で縮む）。 */
+section.dense { font-size: 34px; }
