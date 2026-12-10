@@ -10,7 +10,7 @@ paths:
 ```yaml
 ---
 marp: true
-theme: dc
+theme: clean-gopherish-accent-light
 paginate: true
 size: 16:9
 footer: '#goconnect'
@@ -21,9 +21,10 @@ date: 2026-07-29
 ```
 
 - `theme` は `slides/themes/` にあるテーマの登録名（`/* @theme xxx */`）を書く。読み込みは `.marprc.yml` の `themeSet` でやっているのでパスは書かない
-  - `dc` — 既定
+  - `clean-gopherish-accent-light` — 既定
+  - `dc` — 旧既定。既存デッキ（pumlv-go / tinygo-gopls-lazy）が使っている
   - `3shake` — 上流の `3shake-2026-presentation.css`（無改変）に、dc と同じクラス（cover / section / profile）の見た目を `3shake.css` で足したもの。`theme:` を書き換えるだけで切り替えられる
-- `size: 16:9` は Marp の canvas 指定。実サイズ 1920×1080 は `slides/themes/dc.css` 側で持つ
+- `size: 16:9` は Marp の canvas 指定。実サイズ 1920×1080 はテーマ側で持つ
 - `footer` はイベントのハッシュタグ。cover / section divider ではテーマが消す
 - `date` は Marp も CI も読まない。`site/index.html` の一覧に行を足すときに引く発表日
 - `og:image` / `og:url` は CI（`.github/actions/build-decks/action.yml`）が渡すので、ここには書かない
@@ -32,7 +33,7 @@ date: 2026-07-29
 
 `_` 始まりはそのスライドだけに効く。`<!-- class: xxx -->` は以降の全スライドに効いてしまうので使わない。
 
-使えるのは `slides/themes/dc.css` にある次の 5 つだけ。**足りなくても新しいクラスを作らない。**
+使えるのは次のクラスだけ。**足りなくても新しいクラスを作らない。**
 
 | クラス | 用途 | スライドの中身 |
 |---|---|---|
